@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin | DartZone</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.admin-wrap{max-width:1180px;margin:42px auto;padding:0 20px}.admin-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}.admin-panel{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:22px;margin:22px 0}.admin-table-wrap{overflow:auto}table.admin-table{width:100%;border-collapse:collapse;min-width:760px} .admin-table th,.admin-table td{padding:12px;border-bottom:1px solid #e8e8e8;text-align:left;vertical-align:middle}.admin-table input,.admin-table select{max-width:150px;padding:8px;border:1px solid #bbb;border-radius:6px}.admin-message{padding:12px;border-radius:8px;background:#f5f5f5;margin:16px 0}.admin-actions{display:flex;gap:8px;align-items:center}.admin-actions button{padding:8px 12px;cursor:pointer}.admin-muted{color:#666}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:720px){.admin-grid{grid-template-columns:1fr}.admin-panel{padding:15px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container header-container"><a href="index.html" class="logo"><img src="DARTZONE.png" alt="DartZone"><span>DART<span>ZONE</span></span></a><nav><a href="index.html">Storefront</a> · <a href="account.html">Sign in / Account</a></nav></div></header>
+<main class="admin-wrap">
+ <div class="admin-toolbar"><div><p class="section-label">DARTZONE MANAGEMENT</p><h1>Store administration</h1><p class="admin-muted">Manage orders and stock. Customer details are confidential.</p></div><button id="refresh" class="primary-button" type="button">Refresh dashboard</button></div>
+ <div id="message" class="admin-message" role="status" aria-live="polite">Checking administrator access…</div>
+ <section class="admin-panel"><h2>Orders</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Order status</th><th>Update</th><th>Shipping tracking</th></tr></thead><tbody id="orders"><tr><td colspan="7">Sign in with an administrator account to load orders.</td></tr></tbody></table></div></section>
+ <section class="admin-panel"><h2>Inventory</h2><p class="admin-muted">Stock changes are saved immediately. Verify physical stock before updating.</p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Product ID</th><th>Price</th><th>Available stock</th><th>Update stock</th></tr></thead><tbody id="inventory"><tr><td colspan="5">Inventory has not been loaded.</td></tr></tbody></table></div></section>
+</main>
+<script src="public/js/store.js"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), message=$('message');
+ const el=(tag,txt,cls)=>{const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node;};
+ const cell=(row,content)=>{const td=document.createElement('td');if(content instanceof Node)td.append(content);else td.textContent=String(content??'');row.append(td);return td;};
+ const showError=e=>{message.textContent=e.message;message.style.color='#a11';};
+ async function load(){message.textContent='Loading secure admin data…';message.style.color='';try{
+  const [orderData,productData]=await Promise.all([DartZoneStore.api('/api/admin/orders'),DartZoneStore.api('/api/products')]);
+  const orders=$('orders');orders.replaceChildren();
+  if(!orderData.orders.length){const tr=el('tr');cell(tr,'No orders yet.');orders.append(tr);} 
+  for(const order of orderData.orders){const tr=el('tr');cell(tr,order.order_number);cell(tr,`${order.customer_name} · ${order.email} · ${order.phone}`);cell(tr,DartZoneStore.money(order.total));cell(tr,order.payment_status);
+   const select=el('select');select.setAttribute('aria-label',`Status for ${order.order_number}`);for(const status of ['pending','processing','shipped','delivered','cancelled']){const option=el('option',status);option.value=status;option.selected=status===order.order_status;select.append(option);}cell(tr,select);
+   const save=el('button','Save');save.type='button';save.addEventListener('click',async()=>{save.disabled=true;try{await DartZoneStore.api(`/api/admin/orders/${encodeURIComponent(order.id)}/status`,{method:'PATCH',body:JSON.stringify({status:select.value})});message.textContent=`Order ${order.order_number} updated.`;}catch(e){showError(e);}finally{save.disabled=false;}});cell(tr,save);
+   const trackingWrap=el('div',undefined,'admin-actions');const carrier=el('input');carrier.type='text';carrier.maxLength=80;carrier.placeholder='Courier';carrier.value=order.tracking_carrier||'';carrier.setAttribute('aria-label',`Courier for ${order.order_number}`);const tracking=el('input');tracking.type='text';tracking.maxLength=120;tracking.placeholder='Tracking number';tracking.value=order.tracking_number||'';tracking.setAttribute('aria-label',`Tracking number for ${order.order_number}`);const trackSave=el('button','Save tracking');trackSave.type='button';trackSave.addEventListener('click',async()=>{trackSave.disabled=true;try{await DartZoneStore.api(`/api/admin/orders/${encodeURIComponent(order.id)}/tracking`,{method:'PATCH',body:JSON.stringify({carrier:carrier.value,trackingNumber:tracking.value})});message.textContent=`Tracking details saved for ${order.order_number}.`;}catch(e){showError(e);}finally{trackSave.disabled=false;}});trackingWrap.append(carrier,tracking,trackSave);cell(tr,trackingWrap);orders.append(tr);
+  }
+  const inventory=$('inventory');inventory.replaceChildren();
+  for(const product of productData.products){const tr=el('tr');cell(tr,product.name);cell(tr,product.id);cell(tr,DartZoneStore.money(product.price));cell(tr,product.stock);
+   const wrap=el('div',undefined,'admin-actions');const input=el('input');input.type='number';input.min='0';input.max='100000';input.step='1';input.value=String(product.stock);input.setAttribute('aria-label',`New stock for ${product.name}`);const save=el('button','Save');save.type='button';save.addEventListener('click',async()=>{const stock=Number(input.value);if(!Number.isInteger(stock)||stock<0||stock>100000){showError(new Error('Enter a whole-number stock value from 0 to 100000.'));return;}save.disabled=true;try{await DartZoneStore.api(`/api/admin/inventory/${encodeURIComponent(product.id)}`,{method:'PATCH',body:JSON.stringify({stock})});message.textContent=`Stock updated for ${product.name}.`;await loadInventoryOnly();}catch(e){showError(e);}finally{save.disabled=false;}});wrap.append(input,save);cell(tr,wrap);inventory.append(tr);
+  }
+  message.textContent='Admin dashboard loaded.';
+ }catch(e){showError(e);$('orders').replaceChildren(el('tr'));$('inventory').replaceChildren(el('tr'));}}
+ async function loadInventoryOnly(){const data=await DartZoneStore.api('/api/products');const tbody=$('inventory');for(const product of data.products){const row=[...tbody.rows].find(r=>r.cells[1]?.textContent===product.id);if(row)row.cells[3].textContent=String(product.stock);}}
+ $('refresh').addEventListener('click',load);load();
+})();
+</script>
+<div class="footer-bottom"><p class="copyright">© 2026 DartZone. All Rights Reserved.</p></div>
+</body></html>

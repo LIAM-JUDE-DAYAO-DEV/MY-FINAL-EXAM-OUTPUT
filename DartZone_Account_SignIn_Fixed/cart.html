@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="View and manage your DartZone shopping cart.">
+
+    <title>Shopping Cart | DartZone</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <img src="DARTZONE.png" alt="DartZone target logo">
+                <span>DART<span>ZONE</span></span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#categories">Categories</a></li>
+                <li><a href="index.html#new-arrivals">New Arrivals</a></li>
+                <li><a href="index.html#popular">Popular</a></li>
+                <li><a href="index.html#products">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+
+                <!-- SEARCH -->
+                <form action="index.html" method="GET" class="nav-search">
+
+                    <input
+                        type="search"
+                        name="search"
+                        placeholder="Search..."
+                        aria-label="Search products"
+                    >
+
+                    <button type="submit" aria-label="Search">
+
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="23"
+                            height="23"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+
+                    </button>
+
+                </form>
+
+
+                <!-- ACCOUNT -->
+                <a href="account.html" class="account-nav" aria-label="My Account">
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="23"
+                        height="23"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                    </svg>
+
+                </a>
+
+
+                <!-- CART -->
+                <a href="cart.html" class="cart-nav" aria-label="Shopping cart">
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+
+                    <span class="cart-count">0</span>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- SHOPPING CART PAGE -->
+    <main class="cart-page">
+
+        <div class="container">
+
+            <!-- PAGE HEADING -->
+            <div class="cart-heading">
+
+                <p class="section-label">YOUR SHOPPING BAG</p>
+
+                <h1>Shopping Cart</h1>
+
+                <p>
+                    Review your selected products before checkout.
+                </p>
+
+            </div>
+
+
+            <!-- CART CONTENT -->
+            <div class="cart-layout">
+
+                <!-- CART ITEMS -->
+                <section class="cart-items-section">
+
+                    <div class="cart-section-header">
+
+                        <h2>Cart Items</h2>
+
+                        <span id="cart-item-count">0 items</span>
+
+                    </div>
+
+
+                    <div id="cart-items">
+
+                        <!-- Cart products will appear here -->
+
+                    </div>
+
+
+                    <!-- CONTINUE SHOPPING -->
+                    <a href="index.html#products" class="continue-shopping">
+                        ← Continue Shopping
+                    </a>
+
+                </section>
+
+
+                <!-- ORDER SUMMARY -->
+                <aside class="cart-summary">
+
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-line">
+
+                        <span>Total Items</span>
+
+                        <strong id="summary-items">0</strong>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>Subtotal</span>
+
+                        <strong id="cart-subtotal">₱0.00</strong>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>Shipping</span>
+
+                        <strong>Calculated at checkout</strong>
+
+                    </div>
+
+                    <hr>
+
+
+                    <div class="summary-total">
+
+                        <span>Total</span>
+
+                        <strong id="cart-total">₱0.00</strong>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="checkout-button"
+                        id="checkout-button"
+                    >
+                        Proceed to Checkout
+                    </button>
+
+
+                    <p class="checkout-note">
+                        Review your order before proceeding.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- CHECKOUT MODAL -->
+    <div class="cart-checkout-overlay" id="checkout-overlay">
+
+        <div class="cart-checkout-modal">
+
+            <button
+                class="close-checkout"
+                id="close-checkout"
+                aria-label="Close checkout"
+            >
+                &times;
+            </button>
+
+
+            <div id="checkout-content">
+
+                <div class="checkout-header">
+
+                    <div class="checkout-icon">✓</div>
+
+                    <h2>Ready to Checkout?</h2>
+
+                    <p>
+                        Please review your order details before confirming.
+                    </p>
+
+                </div>
+
+
+                <div class="checkout-order-details">
+
+                    <div class="summary-line">
+
+                        <span>Total Products</span>
+
+                        <strong id="checkout-items">0</strong>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>Subtotal</span>
+
+                        <strong id="checkout-subtotal">₱0.00</strong>
+
+                    </div>
+
+                    <hr>
+
+
+                    <div class="summary-total">
+
+                        <span>Total Amount</span>
+
+                        <strong id="checkout-total">₱0.00</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="checkout-modal-actions">
+
+                    <button
+                        class="checkout-cancel-button"
+                        id="cancel-checkout"
+                    >
+                        Continue Shopping
+                    </button>
+
+
+                    <button
+                        class="checkout-confirm-button"
+                        id="confirm-order"
+                    >
+                        Confirm Order
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <!-- FOOTER BRAND -->
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo footer-logo">
+                    <img src="DARTZONE.png" alt="DartZone target logo">
+                    <span>DART<span>ZONE</span></span>
+                </a>
+
+                <p>Your Game. Your Precision.</p>
+
+                <p class="footer-description">
+                    Your online destination for dartboards, darts, and accessories.
+                </p>
+
+            </div>
+
+
+            <!-- EXPLORE -->
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html#home">Home</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="index.html#products">Products</a>
+                <a href="about.html">About DartZone</a>
+
+            </div>
+
+
+            <!-- CUSTOMER SUPPORT -->
+            <div class="footer-column">
+
+                <h3>Customer Support</h3>
+
+                <a href="contact.html">Contact Us</a>
+                <a href="contact.html#faq">FAQs</a>
+                <a href="contact.html#shipping">Shipping &amp; Delivery</a>
+                <a href="contact.html#returns">Returns &amp; Refunds</a>
+
+            </div>
+
+
+            <!-- YOUR ACCOUNT -->
+            <div class="footer-column">
+
+                <h3>Your Account</h3>
+
+                <a href="account.html">My Account</a>
+                <a href="cart.html">Shopping Cart</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+        <div class="container footer-bottom">
+
+            <p class="copyright">
+                © 2026 DartZone. All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <!-- SHOPPING CART JAVASCRIPT -->
+    <script>
+
+        const CART_KEY = "dartzoneCart";
+
+
+        // PRODUCT INFORMATION
+        const products = {
+            "professional-dartboard": { name: "Professional Dartboard", price: 2500, image: "target.jpg", stock: 12, variants: ["Standard - 18 inches"] },
+            "steel-tip-darts": { name: "Steel Tip Dart Set", price: 850, image: "steel-darts.jpg", stock: 20, variants: ["22 Grams", "24 Grams", "26 Grams"] },
+            "dart-accessories-kit": { name: "Dart Accessories Kit", price: 450, image: "dart-accessories.jpg", stock: 15, variants: ["Standard Accessories Kit"] },
+            "blade-champions-choice": { name: "Blade Dual Core Champions Choice Training Dartboard", price: 1500, image: "blade-champions-choice.jpg", stock: 10, variants: ["Regulation Size"] },
+            "blade-6": { name: "Winmau Blade 6 Professional Bristle Dartboard", price: 4500, image: "blade-6.jpg", stock: 10, variants: ["Regulation Size"] },
+            "luke-humphries-tx3": { name: "Luke Humphries TX3 Cool Blue S.E.", price: 3500, image: "luke-humphries-tx3.jpg", stock: 10, variants: ["22g", "24g"] },
+            "mvg-w-max-switch-point": { name: "Michael van Gerwen W-Max 90% Switch Point Darts", price: 7800, image: "mvg-w-max-switch-point.jpg", stock: 10, variants: ["22g", "23g", "24g"] },
+            "fusion-6-blue": { name: "Fusion #6 Integrated Flight & Shaft Blue (Translucent)", price: 600, image: "fusion-6-blue.jpg", stock: 10, variants: ["Short (22mm)", "Intermediate (28mm)", "Medium (34mm)"] },
+            "switch-points-grooved-black": { name: "Winmau Switch Points - Grooved Black", price: 999.99, image: "switch-points-grooved-black.jpg", stock: 10, variants: ["26mm", "30mm", "40mm"] }
+        };
+
+
+        // GET CART DATA
+        function getCart() {
+
+            try {
+
+                const cart = JSON.parse(
+                    localStorage.getItem(CART_KEY)
+                ) || [];
+
+                return Array.isArray(cart) ? cart : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+
+        // SAVE CART DATA
+        function saveCart(cart) {
+
+            localStorage.setItem(
+                CART_KEY,
+                JSON.stringify(cart)
+            );
+
+            updateCartCount();
+
+            renderCart();
+
+        }
+
+
+        // Escape customer-controlled cart data before inserting it into HTML.
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[character]));
+        }
+
+        // FORMAT PRICE
+        function formatPrice(price) {
+
+            return "₱" + Number(price).toLocaleString(
+                "en-PH",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            );
+
+        }
+
+
+        // UPDATE NAVIGATION CART COUNT
+        function updateCartCount() {
+
+            const cart = getCart();
+
+            const count = cart.reduce(
+                (total, item) => total + Number(item.quantity || 0),
+                0
+            );
+
+            document.querySelectorAll(".cart-count").forEach(element => {
+
+                element.textContent = count;
+
+            });
+
+        }
+
+
+        // DISPLAY CART PRODUCTS
+        function renderCart() {
+
+            const cart = getCart().filter(item =>
+                products[item.id] &&
+                Number.isInteger(Number(item.quantity)) &&
+                Number(item.quantity) > 0 &&
+                Number(item.quantity) <= 20
+            );
+            cart.forEach(item => {
+                const choices = products[item.id].variants || [];
+                if (choices.length && !choices.includes(item.variant)) item.variant = choices[0];
+            });
+
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+            const cartContainer = document.getElementById("cart-items");
+
+            const itemCount = document.getElementById("cart-item-count");
+
+            const totalQuantity = cart.reduce(
+                (total, item) => total + Number(item.quantity || 0),
+                0
+            );
+
+            const subtotal = cart.reduce(
+                (total, item) => {
+
+                    const product = products[item.id];
+
+                    if (!product) return total;
+
+                    return total + product.price * Number(item.quantity || 0);
+
+                },
+                0
+            );
+
+
+            itemCount.textContent =
+                totalQuantity + (totalQuantity === 1 ? " item" : " items");
+
+
+            document.getElementById("summary-items").textContent =
+                totalQuantity;
+
+            document.getElementById("cart-subtotal").textContent =
+                formatPrice(subtotal);
+
+            document.getElementById("cart-total").textContent =
+                formatPrice(subtotal);
+
+
+            // EMPTY CART
+            const validCart = cart.filter(item =>
+                products[item.id] &&
+                Number.isInteger(Number(item.quantity)) &&
+                Number(item.quantity) > 0
+            );
+
+
+            if (validCart.length === 0) {
+
+                cartContainer.innerHTML = `
+
+                    <div class="empty-cart">
+
+                        <div class="empty-cart-icon">🛒</div>
+
+                        <h2>Your Cart is Empty</h2>
+
+                        <p>
+                            You haven't added any products to your cart yet.
+                        </p>
+
+                        <a href="index.html#products" class="empty-cart-button">
+                            Start Shopping
+                        </a>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            // DISPLAY PRODUCTS
+            cartContainer.innerHTML = validCart.map(item => {
+
+                const product = products[item.id];
+
+                const quantity = Number(item.quantity);
+
+                const itemTotal = product.price * quantity;
+
+                return `
+
+                    <article class="cart-item">
+
+                        <div class="cart-product-image">
+
+                            <img
+                                src="${product.image}"
+                                alt="${product.name}"
+                            >
+
+                        </div>
+
+
+                        <div class="cart-product-details">
+
+                            <p class="product-category">
+                                DARTZONE COLLECTION
+                            </p>
+
+                            <h3>${product.name}</h3>
+
+                            ${item.variant ? `
+                                <p class="cart-product-variant">
+                                    Option: ${escapeHTML(item.variant)}
+                                </p>
+                            ` : ""}
+
+                            <p class="cart-product-price">
+                                ${formatPrice(product.price)}
+                            </p>
+
+
+                            <div class="cart-item-controls">
+
+                                <div class="quantity-control">
+
+                                    <button
+                                        type="button"
+                                        class="quantity-button"
+                                        data-action="decrease"
+                                        data-id="${item.id}"
+                                        data-variant="${escapeHTML(item.variant || "")}"
+                                        aria-label="Decrease quantity"
+                                    >
+                                        −
+                                    </button>
+
+
+                                    <span class="quantity-number">
+                                        ${quantity}
+                                    </span>
+
+
+                                    <button
+                                        type="button"
+                                        class="quantity-button"
+                                        data-action="increase"
+                                        data-id="${item.id}"
+                                        data-variant="${escapeHTML(item.variant || "")}"
+                                        aria-label="Increase quantity"
+                                    >
+                                        +
+                                    </button>
+
+                                </div>
+
+
+                                <button
+                                    type="button"
+                                    class="remove-item"
+                                    data-action="remove"
+                                    data-id="${item.id}"
+                                    data-variant="${escapeHTML(item.variant || "")}"
+                                >
+                                    Remove
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="cart-item-total">
+
+                            <span>Item Total</span>
+
+                            <strong>${formatPrice(itemTotal)}</strong>
+
+                        </div>
+
+                    </article>
+
+                `;
+
+            }).join("");
+
+        }
+
+
+        // INCREASE, DECREASE, AND REMOVE PRODUCTS
+        document.getElementById("cart-items").addEventListener(
+            "click",
+            function(event) {
+
+                const button = event.target.closest("button[data-action]");
+
+                if (!button) return;
+
+                const action = button.dataset.action;
+
+                const productId = button.dataset.id;
+
+                const cart = getCart();
+
+                const item = cart.find(product =>
+                    product.id === productId &&
+                    (product.variant || "") === (button.dataset.variant || "")
+                );
+
+                if (!item) return;
+
+
+                if (action === "increase") {
+
+                    const stock = products[item.id].stock;
+
+                    if (Number(item.quantity) < stock) {
+
+                        item.quantity = Number(item.quantity) + 1;
+
+                    } else {
+
+                        alert("You have reached the available stock limit.");
+                        return;
+
+                    }
+
+                }
+
+
+                if (action === "decrease") {
+
+                    item.quantity = Number(item.quantity) - 1;
+
+                    if (item.quantity <= 0) {
+
+                        const index = cart.indexOf(item);
+
+                        cart.splice(index, 1);
+
+                    }
+
+                }
+
+
+                if (action === "remove") {
+
+                    const index = cart.indexOf(item);
+
+                    cart.splice(index, 1);
+
+                }
+
+
+                saveCart(cart);
+
+            }
+        );
+
+
+        // CHECKOUT ELEMENTS
+        const checkoutOverlay =
+            document.getElementById("checkout-overlay");
+
+        const checkoutButton =
+            document.getElementById("checkout-button");
+
+
+        // OPEN CHECKOUT
+        checkoutButton.addEventListener("click", function() {
+
+            const cart = getCart();
+
+            const validCart = cart.filter(item =>
+                products[item.id] && Number(item.quantity) > 0
+            );
+
+            if (validCart.length === 0) {
+
+                alert("Your shopping cart is empty!");
+
+                return;
+
+            }
+
+
+            const totalQuantity = validCart.reduce(
+                (total, item) => total + Number(item.quantity),
+                0
+            );
+
+            const subtotal = validCart.reduce(
+                (total, item) =>
+                    total + products[item.id].price * Number(item.quantity),
+                0
+            );
+
+
+            document.getElementById("checkout-items").textContent =
+                totalQuantity;
+
+            document.getElementById("checkout-subtotal").textContent =
+                formatPrice(subtotal);
+
+            document.getElementById("checkout-total").textContent =
+                formatPrice(subtotal);
+
+
+            checkoutOverlay.classList.add("show");
+
+        });
+
+
+        // CLOSE CHECKOUT
+        function closeCheckout() {
+
+            checkoutOverlay.classList.remove("show");
+
+        }
+
+
+        document.getElementById("close-checkout")
+            .addEventListener("click", closeCheckout);
+
+        document.getElementById("cancel-checkout")
+            .addEventListener("click", closeCheckout);
+
+
+        checkoutOverlay.addEventListener("click", function(event) {
+
+            if (event.target === checkoutOverlay) {
+
+                closeCheckout();
+
+            }
+
+        });
+
+
+        // Continue to the secure server-backed checkout page.
+        document.getElementById("confirm-order")
+            .addEventListener("click", function() {
+                const cart = getCart();
+                if (!cart.length) {
+                    closeCheckout();
+                    renderCart();
+                    return;
+                }
+                window.location.href = "checkout.html";
+            });
+
+
+        // INITIALIZE CART PAGE
+        updateCartCount();
+
+        renderCart();
+
+    </script>
+
+
+    <!-- EXTERNAL JAVASCRIPT -->
+    <script src="site.js"></script>
+
+</body>
+</html>
